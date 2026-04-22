@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>100세 시대 전략적 연금 설계 | 노후나침반</title>
+<style>
+:root{
+  --bg:#F0F5FF;--card:#FFFFFF;--primary:#1A3A8C;--accent:#3A6FE8;
+  --safe:#1A7A4A;--danger:#B03020;--warn:#C07800;
+  --text:#1A1A2E;--sub:#5A6080;--border:#C8D4EF;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--text);font-size:15px;}
+.hd{background:var(--primary);color:#fff;padding:16px 20px 12px;text-align:center;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.25);}
+.hd .logo{font-size:11px;opacity:.6;letter-spacing:2px;margin-bottom:3px;}
+.hd h1{font-size:16px;font-weight:800;line-height:1.3;}
+.hd .sub{font-size:11px;color:#9BB4FF;margin-top:4px;}
+.tabs{display:flex;overflow-x:auto;background:#142870;scrollbar-width:none;}
+.tabs::-webkit-scrollbar{display:none;}
+.tb{flex-shrink:0;padding:10px 14px;font-size:12px;font-weight:700;color:rgba(255,255,255,.45);background:transparent;border:none;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap;transition:all .2s;}
+.tb.on{color:#fff;border-bottom-color:#9BB4FF;}
+.pg{display:none;padding:16px 14px 50px;max-width:600px;margin:0 auto;}
+.pg.on{display:block;}
+.st{font-size:20px;font-weight:900;color:var(--primary);margin-bottom:4px;line-height:1.3;}
+.ss{font-size:13px;color:var(--sub);margin-bottom:16px;line-height:1.5;}
+.card{background:var(--card);border-radius:12px;padding:18px;margin-bottom:12px;border:1px solid var(--border);box-shadow:0 2px 8px rgba(26,58,140,.07);}
+.ct{font-size:14px;font-weight:800;color:var(--primary);margin-bottom:12px;}
+/* STEPS */
+.sl{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.si{display:flex;gap:12px;align-items:flex-start;}
+.sn{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#9BB4FF;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;}
+.sb strong{font-size:14px;display:block;margin-bottom:2px;}
+.sb p{font-size:13px;color:var(--sub);line-height:1.55;}
+/* RESULT BOX */
+.rb{border-radius:8px;padding:14px 16px;margin-top:10px;border:2px solid;}
+.rb.safe{background:#EAF6EF;border-color:var(--safe);}.rb.safe .rv{color:var(--safe);}
+.rb.danger{background:#FDECEA;border-color:var(--danger);}.rb.danger .rv{color:var(--danger);}
+.rb.warn{background:#FFF8DC;border-color:var(--warn);}.rb.warn .rv{color:var(--warn);}
+.rb.blue{background:#EEF4FF;border-color:var(--accent);}.rb.blue .rv{color:var(--primary);}
+.rb.dark{background:var(--primary);border-color:var(--primary);}.rb.dark .rl,.rb.dark .rs{color:rgba(255,255,255,.55);}.rb.dark .rv{color:#9BB4FF;}
+.rl{font-size:12px;color:var(--sub);margin-bottom:4px;}
+.rv{font-size:22px;font-weight:900;}
+.rs{font-size:12px;margin-top:4px;color:var(--sub);}
+/* COMPARE */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.cx{border-radius:8px;padding:14px;border:2px solid;}
+.cx h3{font-size:12px;font-weight:800;margin-bottom:6px;}
+.cx .big{font-size:22px;font-weight:900;margin:3px 0;}
+.cx p{font-size:12px;color:var(--sub);line-height:1.5;}
+.cx.blue{border-color:var(--accent);background:#EEF4FF;}.cx.blue h3{color:var(--primary);}.cx.blue .big{color:var(--primary);}
+.cx.safe{border-color:var(--safe);background:#EAF6EF;}.cx.safe h3,.cx.safe .big{color:var(--safe);}
+.cx.danger{border-color:var(--danger);background:#FDECEA;}.cx.danger h3,.cx.danger .big{color:var(--danger);}
+/* INFO ROW */
+.ir{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;}
+.ir:last-child{border-bottom:none;}
+.il{color:var(--sub);font-size:13px;}
+.iv{font-weight:800;}
+.iv.s{color:var(--safe);}.iv.d{color:var(--danger);}.iv.a{color:var(--accent);}
+/* SLIDER */
+.slw{margin:12px 0;}
+.sll{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+.sll span{font-weight:800;}
+input[type=range]{width:100%;-webkit-appearance:none;height:5px;background:var(--border);outline:none;border-radius:3px;}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--primary);cursor:pointer;}
+/* INPUT */
+.ig{margin:10px 0;}
+.ig label{display:block;font-size:12px;color:var(--sub);margin-bottom:4px;font-weight:700;}
+.ig input{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:6px;font-size:15px;font-weight:700;color:var(--primary);outline:none;font-family:inherit;}
+.ig input:focus{border-color:var(--accent);}
+/* PILLS */
+.pg-grp{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.pill{padding:7px 14px;font-size:12px;font-weight:700;border:2px solid var(--border);background:#fff;cursor:pointer;border-radius:20px;color:var(--sub);transition:all .15s;}
+.pill.on{background:var(--primary);color:#9BB4FF;border-color:var(--primary);}
+/* BTN */
+.btn{width:100%;padding:13px;background:var(--primary);color:#9BB4FF;border:none;font-size:14px;font-weight:900;cursor:pointer;border-radius:8px;margin-top:12px;}
+/* WARN BOX */
+.wb{background:#FFF8DC;border:1px solid #E8C840;border-left:4px solid var(--warn);border-radius:6px;padding:12px 14px;display:flex;gap:10px;margin:10px 0;}
+.wb p{font-size:13px;color:#5C3D00;line-height:1.5;}
+.wb strong{color:var(--warn);}
+/* GRID */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+.mc{background:var(--bg);padding:12px;border-radius:8px;border:1px solid var(--border);text-align:center;}
+.mc .mn{font-size:20px;font-weight:900;color:var(--primary);}
+.mc .md{font-size:11px;color:var(--sub);margin-top:3px;line-height:1.4;}
+/* 4통장 */
+.bank4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;}
+.bk{border-radius:8px;padding:14px;border:2px solid var(--accent);background:#EEF4FF;text-align:center;}
+.bk .bn{font-size:22px;margin-bottom:4px;}
+.bk .bt{font-size:13px;font-weight:800;color:var(--primary);margin-bottom:4px;}
+.bk .bd{font-size:11px;color:var(--sub);}
+/* TAX TIER */
+.tier{display:flex;justify-content:space-around;margin:14px 0;}
+.tier-item{text-align:center;flex:1;}
+.tier-circle{width:70px;height:70px;border-radius:50%;border:3px solid var(--accent);background:#EEF4FF;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 6px;}
+.tier-circle.hl{background:var(--primary);border-color:var(--primary);}
+.tier-circle .rate{font-size:18px;font-weight:900;color:var(--primary);}
+.tier-circle.hl .rate{color:#9BB4FF;}
+.tier-circle .unit{font-size:10px;color:var(--sub);}
+.tier-circle.hl .unit{color:rgba(255,255,255,.6);}
+.tier-age{font-size:12px;color:var(--sub);font-weight:700;}
+/* 인출순서 */
+.layer{display:flex;flex-direction:column;gap:6px;margin-top:12px;}
+.lyr{border-radius:6px;padding:12px 14px;border-left:5px solid;}
+.lyr1{background:#EEF4FF;border-color:var(--accent);}
+.lyr2{background:#EAF6EF;border-color:var(--safe);}
+.lyr3{background:#F0F5FF;border-color:#7A9ADF;}
+.lyr .ln{font-size:11px;font-weight:800;margin-bottom:3px;}
+.lyr1 .ln{color:var(--accent);}.lyr2 .ln{color:var(--safe);}.lyr3 .ln{color:#5A7AD0;}
+.lyr .lt{font-size:14px;font-weight:800;margin-bottom:3px;}
+.lyr .ld{font-size:12px;color:var(--sub);line-height:1.5;}
+/* CHECKLIST */
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);cursor:pointer;}
+.ck:last-child{border-bottom:none;}
+.ci{font-size:20px;flex-shrink:0;}
+.ct2{font-size:13px;line-height:1.5;}
+.prb{height:6px;background:var(--border);border-radius:3px;margin-top:8px;}
+.prf{height:100%;background:var(--accent);border-radius:3px;transition:width .3s;}
+footer{text-align:center;padding:20px 16px;color:#999;font-size:12px;}
+footer a{color:var(--accent);text-decoration:none;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <div class="logo">🧭 노후나침반</div>
+  <h1>100세 시대 전략적 연금 설계</h1>
+  <div class="sub">5070세대를 위한 은퇴 설계의 정석</div>
+</div>
+
+<div class="tabs">
+  <button class="tb on" onclick="go('p1',this)">🏠 개요</button>
+  <button class="tb" onclick="go('p2',this)">🏦 4개의 통장</button>
+  <button class="tb" onclick="go('p3',this)">💰 연금 계산기</button>
+  <button class="tb" onclick="go('p4',this)">📋 인출 전략</button>
+  <button class="tb" onclick="go('p5',this)">📊 포트폴리오</button>
+  <button class="tb" onclick="go('p6',this)">✅ 점검표</button>
+</div>
+
+<!-- PAGE 1 개요 -->
+<div class="pg on" id="p1">
+  <div class="st">완벽한 계획보다<br>오늘의 작은 시작이 중요합니다</div>
+  <div class="ss">단 5년의 차이가 월 190만원의 부담 차이를 만듭니다</div>
+
+  <div class="card">
+    <div class="ct">⏰ 5년의 차이가 만드는 결정적 결과</div>
+    <div class="cmp">
+      <div class="cx safe">
+        <h3>✅ 50세 시작</h3>
+        <div class="big">285만원</div>
+        <p>월 납입액<br>15년 적립<br>목표 자금 <strong>7억원</strong> 달성</p>
+      </div>
+      <div class="cx danger">
+        <h3>⚠️ 55세 시작</h3>
+        <div class="big">475만원</div>
+        <p>월 납입액<br>10년 적립<br>단 5년 지연으로<br><strong>월 190만원 폭증</strong></p>
+      </div>
+    </div>
+    <div class="wb">
+      <p>💡 늦게 시작할수록 복리 효과 대신 순수 납입 원금의 힘에 의존해야 합니다. <strong>완벽한 계획보다 오늘 당장의 작은 시작</strong>이 압도적으로 유리합니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🌉 소득 크레바스 — IRP의 가교 역할</div>
+    <div class="sl">
+      <div class="si"><div class="sn">55</div><div class="sb"><strong>55세 은퇴 (소득 크레바스 시작)</strong><p>직장 소득이 끊기지만 국민연금은 아직 10년 후. 이 공백기를 IRP·개인연금이 메워줍니다</p></div></div>
+      <div class="si"><div class="sn">▶</div><div class="sb"><strong>IRP / 개인연금 (가교 역할)</strong><p>55세부터 수령 가능한 사적연금이 소득 크레바스 10년을 이어주는 튼튼한 다리</p></div></div>
+      <div class="si"><div class="sn">65</div><div class="sb"><strong>65세 국민연금 수령 시작</strong><p>2026년 개혁으로 소득대체율 40%→43% 상향 전망. 사적연금과 함께 안정적 현금흐름 완성</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">💡 오늘 당장 시작해야 할 3가지</div>
+    <div class="sl">
+      <div class="si"><div class="sn">1</div><div class="sb"><strong>비상자금 분리</strong><p>최소 6개월 치 생활비를 연금 외 별도 유동성 계좌에 준비. 급전 마련으로 인한 연금 해지 방지</p></div></div>
+      <div class="si"><div class="sn">2</div><div class="sb"><strong>세액공제 한도 극대화</strong><p>IRP + 연금저축 합산 연 900만원 한도를 100% 채우고 있는지 확인</p></div></div>
+      <div class="si"><div class="sn">3</div><div class="sb"><strong>퇴직연금 유형 파악</strong><p>내 퇴직연금이 회사가 운용하는 DB형인지, 내가 직접 굴리는 DC형인지 정확히 확인</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2 4개의 통장 -->
+<div class="pg" id="p2">
+  <div class="st">연금 자산 관리의 핵심<br>'4개의 통장' 전략</div>
+  <div class="ss">목적에 맞게 4개의 계좌를 나눠 운용하는 것이 핵심입니다</div>
+
+  <div class="card">
+    <div class="ct">🏦 4개의 통장 역할 분담</div>
+    <div class="bank4">
+      <div class="bk"><div class="bn">🛡️</div><div class="bt">① 연금저축<br>(세액공제용)</div><div class="bd">연말정산 필수<br>13.2~16.5% 공제</div></div>
+      <div class="bk"><div class="bn">🔓</div><div class="bt">② 연금저축<br>(추가납입용)</div><div class="bd">한도 초과분 납입<br>비과세 원금 인출 가능</div></div>
+      <div class="bk"><div class="bn">📥</div><div class="bt">③ 저축 IRP<br>(퇴직금+세액공제)</div><div class="bd">퇴직금 수령 + 절세<br>예금·ETF·리츠 운용</div></div>
+      <div class="bk"><div class="bn">🌉</div><div class="bt">④ ISA<br>(중기 자금)</div><div class="bd">연금 전환 시<br>+300만원 세액공제</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🏆 IRP 계좌, 하루라도 빨리 만들어야 하는 이유</div>
+    <div class="g2">
+      <div class="mc"><div class="mn">900만원</div><div class="md">연간 세액공제 한도<br>(연금저축 합산)</div></div>
+      <div class="mc"><div class="mn">30~40%</div><div class="md">퇴직금 수령 시<br>퇴직소득세 감면</div></div>
+      <div class="mc"><div class="mn">600만원</div><div class="md">2억 퇴직금 기준<br>연금 수령 시 절세액</div></div>
+      <div class="mc"><div class="mn">예금·ETF·리츠</div><div class="md">다양한 상품군<br>직접 운용 가능</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">💸 퇴직금 수령 방식 비교</div>
+    <div class="cmp">
+      <div class="cx danger">
+        <h3>❌ 일시금 수령</h3>
+        <div class="big">100%</div>
+        <p>퇴직소득세 즉시 전액 납부<br>과세이연 효과 없음</p>
+      </div>
+      <div class="cx safe">
+        <h3>✅ 연금 수령</h3>
+        <div class="big">60~70%</div>
+        <p>10년 차까지 70% 과세<br>11년 차부터 60% 과세<br>과세이연 복리 효과</p>
+      </div>
+    </div>
+    <div class="rb blue" style="margin-top:10px;">
+      <div class="rl">2억원 퇴직금 기준</div>
+      <div class="rv">약 600만원 절세</div>
+      <div class="rs">연금 수령 선택 시 절감액 + 과세이연 동안의 복리 효과 추가</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🔄 퇴직연금 실물이전 서비스</div>
+    <div class="sl">
+      <div class="si"><div class="sn">✅</div><div class="sb"><strong>자산을 깨지 않고 계좌만 옮긴다</strong><p>2024년 10월 시행. 보유 상품을 해지하지 않고 금융기관만 변경 가능</p></div></div>
+      <div class="si"><div class="sn">💡</div><div class="sb"><strong>방치된 낮은 수익률 계좌 업그레이드</strong><p>은행의 낮은 수익률 계좌를 더 나은 증권사 계좌로 비용 없이 이동. 순증 약 4,051억원</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3 연금 계산기 -->
+<div class="pg" id="p3">
+  <div class="st">연금 설계 계산기</div>
+  <div class="ss">목표 자금, 세액공제, ISA 보너스를 한번에 계산하세요</div>
+
+  <div class="card">
+    <div class="ct">🎯 목표 자금 달성 계산기</div>
+    <div class="slw">
+      <div class="sll"><span>현재 나이</span><span id="age-v">50세</span></div>
+      <input type="range" min="45" max="65" value="50" id="age-sl" oninput="calcGoal()">
+    </div>
+    <div class="slw">
+      <div class="sll"><span>목표 은퇴 자금 (억원)</span><span id="goal-v">7억원</span></div>
+      <input type="range" min="2" max="20" value="7" id="goal-sl" oninput="calcGoal()">
+    </div>
+    <div class="slw">
+      <div class="sll"><span>예상 연 수익률 (%)</span><span id="rate-v">4%</span></div>
+      <input type="range" min="2" max="8" step="0.5" value="4" id="rate-sl" oninput="calcGoal()">
+    </div>
+    <div id="goal-result" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">💸 세액공제 환급 계산기</div>
+    <div class="ig"><label>연금저축 연간 납입액 (만원)</label><input type="number" id="ps-amt" value="600" oninput="calcTax()"></div>
+    <div class="ig"><label>IRP 연간 납입액 (만원)</label><input type="number" id="irp-amt" value="300" oninput="calcTax()"></div>
+    <div class="pg-grp">
+      <div class="pill on" onclick="setTaxRate(16.5,this)">세액공제율 16.5%</div>
+      <div class="pill" onclick="setTaxRate(13.2,this)">세액공제율 13.2%</div>
+    </div>
+    <div id="tax-result" style="margin-top:10px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🏦 ISA 연금 전환 보너스 계산기</div>
+    <div class="ig"><label>ISA 만기 → 연금 이전 금액 (만원)</label><input type="number" id="isa-amt" value="3000" oninput="calcISA()"></div>
+    <div id="isa-result" style="margin-top:10px;"></div>
+    <div class="wb">
+      <p>💡 ISA 만기 후 <strong>60일 이내</strong> 연금 계좌로 이전해야 추가 세액공제 적용!</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">📊 연금 수령 시뮬레이션</div>
+    <div class="ig"><label>사적연금 총 자산 (만원)</label><input type="number" id="sim-asset" value="30000" oninput="calcSim()"></div>
+    <div class="ig"><label>국민연금 부부 합산 월 수령액 (만원)</label><input type="number" id="sim-np" value="150" oninput="calcSim()"></div>
+    <div id="sim-result" style="margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- PAGE 4 인출 전략 -->
+<div class="pg" id="p4">
+  <div class="st">연금 인출의 기술<br>어떤 계좌부터 꺼낼까?</div>
+  <div class="ss">인출 순서 하나로 세금과 건보료를 동시에 최소화합니다</div>
+
+  <div class="card">
+    <div class="ct">📋 연금 인출 3단계 순서</div>
+    <div class="layer">
+      <div class="lyr lyr1">
+        <div class="ln">1순위 — 세금 0%</div>
+        <div class="lt">비과세 원금</div>
+        <div class="ld">세액공제를 받지 않은 자기부담금 & ISA 전환 원금. 가장 먼저 인출하여 세금과 건보료 원천 차단</div>
+      </div>
+      <div class="lyr lyr2">
+        <div class="ln">2순위 — 세금 30~40% 감면</div>
+        <div class="lt">퇴직금 원금</div>
+        <div class="ld">IRP 내 퇴직금 재원. 일시금 수령 대비 30~40% 세금 감면 혜택. 과세이연 복리 효과 최대화</div>
+      </div>
+      <div class="lyr lyr3">
+        <div class="ln">3순위 — 3.3~5.5% 저율 과세</div>
+        <div class="lt">과세 대상 금액</div>
+        <div class="ld">세액공제 받은 원금 & 전체 운용 수익. 가장 마지막에 인출하여 과세이연 효과 극대화</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">⚖️ 연 1,500만원 법칙</div>
+    <div class="ig"><label>예상 연간 사적연금 수령액 (만원)</label><input type="number" id="pension-yr" value="1200" oninput="calcPension1500()"></div>
+    <div id="p1500-result" style="margin-top:10px;"></div>
+    <div class="wb">
+      <p>💡 <strong>수령 기간을 10년 이상으로 길게 늘려</strong> 연간 수령액을 1,500만원 이하로 조절하는 것이 핵심입니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">📉 수령 나이가 많을수록 줄어드는 세금</div>
+    <div class="tier">
+      <div class="tier-item">
+        <div class="tier-circle">
+          <div class="rate">5.5%</div>
+          <div class="unit">연금소득세</div>
+        </div>
+        <div class="tier-age">55~69세</div>
+      </div>
+      <div class="tier-item">
+        <div class="tier-circle">
+          <div class="rate">4.4%</div>
+          <div class="unit">연금소득세</div>
+        </div>
+        <div class="tier-age">70~79세</div>
+      </div>
+      <div class="tier-item">
+        <div class="tier-circle hl">
+          <div class="rate">3.3%</div>
+          <div class="unit">연금소득세</div>
+        </div>
+        <div class="tier-age">80세 이상</div>
+      </div>
+    </div>
+    <div class="rb blue">
+      <div class="rl">장수할수록 세금이 줄어드는 이중 효과</div>
+      <div class="rv" style="font-size:16px;">장수 위험 방어 + 세금 절감</div>
+      <div class="rs">연금 수령을 늦게 개시할수록 나이별 저율 과세를 더 오래 적용받습니다</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">♾️ '4% 룰' — 원금이 고갈되지 않는 인출 전략</div>
+    <div class="sl">
+      <div class="si"><div class="sn">4%</div><div class="sb"><strong>매년 총 자산의 4%만 인출</strong><p>원금이 고갈되지 않고 영속적으로 유지되는 글로벌 표준 인출 전략</p></div></div>
+      <div class="si"><div class="sn">📉</div><div class="sb"><strong>시장 하락기 대응</strong><p>하락기에는 인출액을 줄이고, 상승기에는 유연하게 대응하는 리밸런싱</p></div></div>
+      <div class="si"><div class="sn">20%</div><div class="sb"><strong>주식 비중 20~40% 유지</strong><p>물가상승(인플레이션) 대응을 위해 포트폴리오 내 성장 자산 비중 필수 유지</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5 포트폴리오 -->
+<div class="pg" id="p5">
+  <div class="st">5070 맞춤형<br>포트폴리오 전략</div>
+  <div class="ss">노벨 재단의 지혜를 5070 연금 투자에 적용합니다</div>
+
+  <div class="card">
+    <div class="ct">🏛️ 노벨 재단에서 배우는 6대4 모델</div>
+    <div class="sl">
+      <div class="si"><div class="sn">📊</div><div class="sb"><strong>황금 비율: 주식 60% + 채권 40%</strong><p>주식 60%(S&P500 등 글로벌 지수) + 채권 40%(국고채 등). 시장 변동성 방어 + 연 7~8% 안정적 수익 목표</p></div></div>
+      <div class="si"><div class="sn">🔄</div><div class="sb"><strong>연 1회 리밸런싱의 마법</strong><p>1년에 한 번 비율을 원래대로 재조정. 자동으로 '싸게 사고 비싸게 팔기'가 구현됨</p></div></div>
+      <div class="si"><div class="sn">🏆</div><div class="sb"><strong>120년의 검증된 결과</strong><p>노벨 재단은 원금을 보존하면서 수익으로만 상금을 지급해 자산을 4배 성장시킴</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🎯 5070 맞춤형 상품 조합</div>
+    <div class="cmp">
+      <div class="cx blue">
+        <h3>📅 TDF (목표 시점 펀드)</h3>
+        <p style="font-size:13px;line-height:1.6;">은퇴 시점에 맞춰 주식/채권 비중을 자동으로 조절. 위험자산 한도 70% 준수. 관리 부담 없이 나이에 맞는 자산 배분 자동화</p>
+      </div>
+      <div class="cx blue">
+        <h3>💰 월배당 ETF</h3>
+        <p style="font-size:13px;line-height:1.6;">매달 배당금을 지급해 제2의 월급 창출. ISA 계좌 내에서 운용 시 종합과세·건보료 완전 차단</p>
+      </div>
+    </div>
+    <div class="wb" style="margin-top:10px;">
+      <p>⚠️ <strong>월배당 ETF 100% 함정 주의!</strong> 매월 현금이 꽂히는 고배당 상품으로만 채울 경우, 분배금 누적으로 금융소득 2,000만원 한도에 예상보다 일찍 도달합니다.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🛡️ 건강보험료 방어 전략</div>
+    <div class="sl">
+      <div class="si"><div class="sn">⚠️</div><div class="sb"><strong>공적연금 — 건보료 위험</strong><p>국민연금 등 공적연금은 연 2,000만원 초과 시 피부양자 자격 탈락 가능성. 철저한 수령액 관리 필요</p></div></div>
+      <div class="si"><div class="sn">🛡️</div><div class="sb"><strong>사적연금 — 건보료 방패</strong><p>IRP·개인연금 등 사적연금은 현행 기준으로 피부양자 소득 산정에서 제외. 퇴직연금으로 생활비 충당 비중을 높여 공적연금 의존도를 낮추는 것이 핵심 전략</p></div></div>
+    </div>
+    <div class="rb blue" style="margin-top:10px;">
+      <div class="rl">핵심 전략</div>
+      <div class="rv" style="font-size:16px;">퇴직연금 비중 ↑ → 건보료 부담 ↓</div>
+      <div class="rs">공적연금 수령액을 건보료 기준선(연 2,000만원) 이하로 유지하면서 사적연금으로 생활비를 충당</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6 점검표 -->
+<div class="pg" id="p6">
+  <div class="st">5070 노후 준비<br>자가 점검표</div>
+  <div class="ss">성공적인 은퇴 설계를 위해 오늘 당장 점검해야 할 항목들입니다</div>
+
+  <div class="card">
+    <div id="ck-list"></div>
+    <div style="margin-top:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;"><span style="font-weight:700;">완료율</span><span style="font-weight:900;" id="ck-pct">0%</span></div>
+      <div class="prb"><div class="prf" id="ck-bar" style="width:0%;"></div></div>
+    </div>
+    <div class="rb dark" style="margin-top:12px;">
+      <div class="rl">점검 결과</div>
+      <div class="rv" id="ck-score">0 / 12</div>
+      <div class="rs" id="ck-msg">항목을 체크하며 나의 은퇴 준비 상태를 점검하세요</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ct">🔗 노후나침반 바로가기</div>
+    <a href="https://blog.naver.com/nohu_nachimban" target="_blank" style="display:block;background:var(--primary);color:#9BB4FF;text-align:center;padding:13px;text-decoration:none;font-weight:900;font-size:14px;border-radius:8px;margin-bottom:8px;">📝 노후나침반 블로그 바로가기</a>
+    <a href="https://youtube.com/channel/UCAGQIQKaCIjlEOoFVuim4kw?si=pODLoxXqpqHf9F3b" target="_blank" style="display:block;background:#CC0000;color:#fff;text-align:center;padding:13px;text-decoration:none;font-weight:900;font-size:14px;border-radius:8px;">▶ 노후나침반 유튜브 바로가기</a>
+  </div>
+</div>
+
+<footer>본 도구는 참고용이며 실제 세금·보험료는 개인 상황에 따라 다를 수 있습니다.<br><a href="https://blog.naver.com/nohu_nachimban">🧭 노후나침반</a></footer>
+
+<script>
+// TAB
+function go(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// 목표 자금 계산기
+function calcGoal(){
+  const age=parseInt(document.getElementById('age-sl').value);
+  const goal=parseInt(document.getElementById('goal-sl').value);
+  const rate=parseFloat(document.getElementById('rate-sl').value)/100;
+  document.getElementById('age-v').textContent=age+'세';
+  document.getElementById('goal-v').textContent=goal+'억원';
+  document.getElementById('rate-v').textContent=(rate*100)+'%';
+  const years=65-age;
+  const goalWon=goal*10000;
+  // PMT 계산: 월납입액 = PV * (r/12) / (1-(1+r/12)^-n)
+  const r=rate/12;
+  const n=years*12;
+  let monthly;
+  if(rate===0){monthly=goalWon/n;}
+  else{monthly=goalWon*r/(Math.pow(1+r,n)-1);}
+  const el=document.getElementById('goal-result');
+  if(years<=0){el.innerHTML=`<div class="rb danger"><div class="rl">계산 불가</div><div class="rv">은퇴 나이를 조정하세요</div></div>`;return;}
+  el.innerHTML=`
+    <div class="rb blue"><div class="rl">목표 ${goal}억원 달성을 위한 월 납입액 (${years}년간, 연 ${(rate*100)}% 가정)</div><div class="rv">월 약 ${Math.round(monthly).toLocaleString()}만원</div><div class="rs">총 납입 기간 ${years}년 / 납입 원금 약 ${(Math.round(monthly)*n/10000).toFixed(1)}억원</div></div>
+  `;
+}
+
+// 세액공제
+let taxRate=16.5;
+function setTaxRate(r,el){taxRate=r;document.querySelectorAll('#p3 .pill').forEach(p=>p.classList.remove('on'));el.classList.add('on');calcTax();}
+function calcTax(){
+  const ps=parseFloat(document.getElementById('ps-amt').value)||0;
+  const irp=parseFloat(document.getElementById('irp-amt').value)||0;
+  const total=Math.min(ps+irp,900);
+  const refund=Math.round(total*taxRate/100);
+  document.getElementById('tax-result').innerHTML=`<div class="rb safe"><div class="rl">예상 연간 세금 환급액</div><div class="rv">${refund.toLocaleString()}만원</div><div class="rs">납입 합산 ${total.toLocaleString()}만원(한도 내) × ${taxRate}%</div></div>`;
+}
+
+// ISA 보너스
+function calcISA(){
+  const amt=parseFloat(document.getElementById('isa-amt').value)||0;
+  const bonus=Math.min(amt*0.1,300);
+  const saving=Math.round(bonus*16.5/100);
+  document.getElementById('isa-result').innerHTML=`<div class="rb blue"><div class="rl">추가 세액공제 금액</div><div class="rv">${bonus.toLocaleString()}만원</div><div class="rs">이전 금액 ${amt.toLocaleString()}만원의 10% (최대 300만원). 환급 예상 약 ${saving.toLocaleString()}만원</div></div>`;
+}
+
+// 연금 시뮬레이션
+function calcSim(){
+  const asset=parseFloat(document.getElementById('sim-asset').value)||0;
+  const np=parseFloat(document.getElementById('sim-np').value)||0;
+  // 연 5% 수익률 기준 월 수익
+  const monthly=Math.round(asset*0.05/12);
+  const total=monthly+np;
+  document.getElementById('sim-result').innerHTML=`
+    <div class="rb blue"><div class="rl">월 현금흐름 (연 5% 운용 기준)</div><div class="rv">월 ${total.toLocaleString()}만원</div><div class="rs">사적연금 수익 ${monthly.toLocaleString()}만원 + 국민연금 ${np.toLocaleString()}만원. 원금 ${asset.toLocaleString()}만원은 보존</div></div>
+  `;
+}
+
+// 1500만원 법칙
+function calcPension1500(){
+  const yr=parseFloat(document.getElementById('pension-yr').value)||0;
+  const el=document.getElementById('p1500-result');
+  if(yr<=1500){
+    el.innerHTML=`<div class="rb safe"><div class="rl">✅ 안전 구간 — 저율 분리과세 적용</div><div class="rv">${yr.toLocaleString()}만원/년</div><div class="rs">1,500만원 이하 → 3.3~5.5% 저율 과세. 수령 기간을 늘려 이 구간을 유지하세요</div></div>`;
+  } else {
+    const over=yr-1500;
+    el.innerHTML=`<div class="rb danger"><div class="rl">🚨 초과 구간 — 세금 부담 급증</div><div class="rv">${yr.toLocaleString()}만원/년</div><div class="rs">1,500만원 초과 ${over.toLocaleString()}만원 → 16.5% 분리과세 또는 종합과세 대상 편입. 수령 기간을 늘려 연간 수령액을 줄이세요</div></div>`;
+  }
+}
+
+// 체크리스트
+const cks=[
+  '소득 크레바스(55~65세) 10년을 대비한 IRP·개인연금을 보유하고 있다',
+  '최소 6개월 치 생활비를 연금 외 별도 유동성 계좌에 준비해 두었다',
+  'IRP + 연금저축 합산 연 900만원 세액공제 한도를 100% 활용하고 있다',
+  '내 퇴직연금이 DB형인지 DC형인지 정확히 파악하고 있다',
+  '퇴직금을 일시금이 아닌 IRP 연금으로 수령할 계획이 있다',
+  'ISA 계좌를 보유하고 만기 후 연금 이전 계획이 있다',
+  '방치된 낮은 수익률 퇴직연금 계좌를 실물이전 서비스로 개선했거나 검토했다',
+  '연금 인출 순서(비과세→퇴직금→과세대상)를 알고 있다',
+  '사적연금 연간 수령액을 1,500만원 이하로 유지할 수령 기간 계획이 있다',
+  '6대4 포트폴리오 또는 TDF를 IRP·연금저축에 적용하고 있다',
+  '공적연금 수령액이 연 2,000만원을 초과하지 않도록 관리 계획이 있다',
+  '4% 룰을 이해하고 은퇴 자산의 영속성을 위한 인출 전략이 있다',
+];
+const done=new Set();
+function renderCk(){
+  document.getElementById('ck-list').innerHTML=cks.map((t,i)=>`<div class="ck" onclick="tCk(${i})"><span class="ci" id="ci-${i}">⬜</span><span class="ct2">${t}</span></div>`).join('');
+}
+function tCk(i){
+  if(done.has(i)){done.delete(i);document.getElementById(`ci-${i}`).textContent='⬜';}
+  else{done.add(i);document.getElementById(`ci-${i}`).textContent='✅';}
+  const n=done.size,pct=Math.round(n/cks.length*100);
+  document.getElementById('ck-pct').textContent=pct+'%';
+  document.getElementById('ck-bar').style.width=pct+'%';
+  document.getElementById('ck-score').textContent=`${n} / ${cks.length}`;
+  const msgs=['항목을 체크하며 나의 은퇴 준비 상태를 점검하세요','은퇴 준비를 시작했습니다! 계속 점검해 보세요 💪','절반 완료! 노후 준비가 탄탄해지고 있습니다 👍','거의 완성! 마지막 항목도 확인해 보세요 🎯','완벽한 5070 은퇴 설계 보유자입니다! 🏆'];
+  document.getElementById('ck-msg').textContent=msgs[pct===100?4:pct>=70?3:pct>=50?2:pct>=20?1:0];
+}
+
+// INIT
+calcGoal(); calcTax(); calcISA(); calcSim(); calcPension1500(); renderCk();
+</script>
+</body>
+</html>
